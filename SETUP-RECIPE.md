@@ -225,7 +225,12 @@ Step 6 builds the front end as one self-contained HTML file, the route
 with the fewest moving parts. If the owner would rather build the screens
 in a hosted AI builder they already use, that works too. The shape is the
 same everywhere: three tabs, three jobs, one snapshot behind every
-screen. Only the workbench changes.
+screen. Only the workbench changes. None of these routes is Muse-only:
+any AI assistant can run the recipe and build these screens, and the
+snapshot behind them comes from standard sources, TeslaMate's database,
+its MQTT feed, or a plain JSON export, that agents speaking MCP can
+reach through MCP tools. Plug Buddy does not ship its own MCP server;
+the sources are standard, which is what makes them easy to connect.
 
 Every route below starts from the same starter prompt, adapted from the
 README:
