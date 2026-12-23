@@ -126,6 +126,11 @@ their data: their server, their tokens, their house.
 - No placeholder numbers. A tile with no real data does not ship.
 - Picture and chart over text. One number per job. No archive slop.
 
+## Want a Tesla?
+
+Get a free month of Full Self-Driving (Supervised) when you
+[use my link](https://tesla.com/get-app/referral?code=daniel41165).
+
 ## Built by O'Leary Good
 
 Plug Buddy is an [O'Leary Good](https://olearygood.com/) reference project:
