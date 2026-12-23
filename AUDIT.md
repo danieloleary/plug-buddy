@@ -39,7 +39,7 @@ Searched for, as literal strings and patterns:
 | Package docs, full-text hunt | PASS. Zero hits on every item above. |
 | Demo page HTML, full-text hunt | PASS. Zero hits. The only near-match ("PGe") was a random substring inside base64 image data, confirmed by context. |
 | Demo numbers enumerated | PASS. All synthetic: the demo session percent, range, charge rate, energy, session cost, per-place prices, and efficiency figure are round invented numbers. Internally consistent, none trace to real figures. No odometer exists anywhere in the demo. |
-| Screenshot contents (viewed) | PASS. Synthetic data only; places are Home, Family, Supercharger. |
+| Screenshot contents (viewed) | PASS. Synthetic data only; places are Home, Work, Supercharger. |
 | Image metadata (EXIF / PNG chunks) | PASS. All four screenshots carry no EXIF and no text chunks. |
 | Alt text and page title | PASS. "Black Tesla Model Y in side profile against a dark studio backdrop"; title is "Plug Buddy". |
 | Demo sharing state | PASS. No collaborators, no public link. |
