@@ -1,6 +1,6 @@
 # Plug Buddy: build your own Tesla charging app
 
-Plug Buddy: your Tesla charging, tracked at home, in your own vault.
+Your Tesla charging, tracked at home, in your own vault.
 
 A recipe for another Muse to follow end to end, for a Tesla owner who wants a
 charging app that answers their questions from data that lives in their own
@@ -38,14 +38,23 @@ What you end up with:
 
 1. Install TeslaMate with Docker Compose from the official TeslaMate project:
    the app, its Postgres database, Grafana, and an MQTT broker.
+   Guide: https://docs.teslamate.org/docs/installation/docker/
 2. Put the data directory on durable local storage, not a temp volume.
-3. Bind the web ports to localhost and serve them only over the private
-   network (for example Tailscale Serve). Verify from the LAN that the ports
-   refuse connections; private access is a gate, not a hope.
-4. Pick memorable ports if the owner likes that sort of thing. It changes
-   nothing functionally.
+3. Order matters here: the upstream Docker example starts with
+   network-facing web services and limited built-in authentication. Before
+   the first real sign-in, bind the web ports to localhost and serve them
+   only over the private network (for example Tailscale Serve), and set
+   owner-generated secrets for the database, Grafana, and the broker.
+   Verify from the LAN that the ports refuse connections, and verify from
+   the owner's viewing device that the private route works. Private access
+   is a gate, not a hope. Use the default ports from the example unless a
+   conflict forces a change; if you change one, change it in the serving
+   configuration and the URL at the same time.
 
 ## Step 2: sign in with owner tokens
+
+How tokens are generated is covered by TeslaMate's own guide:
+https://docs.teslamate.org/docs/installation/tokens/
 
 1. The OWNER signs in to TeslaMate themselves and pastes their Tesla access
    and refresh tokens directly into TeslaMate on their own machine.
@@ -58,11 +67,20 @@ What you end up with:
 
 ## Step 3: backups before anything clever
 
-1. Nightly database dump to a second disk or volume the owner controls.
-2. Prove a restore once, in an isolated throwaway database, before trusting
+Backup and restore procedures:
+https://docs.teslamate.org/docs/maintenance/backup/ and
+https://docs.teslamate.org/docs/maintenance/restore/
+
+1. Nightly database dump to a second disk or volume the owner controls, on
+   an independent device where possible, with restrictive permissions.
+2. The recovery set is more than the dump: it includes the TeslaMate
+   configuration and its token encryption key, the geofence prices, and the
+   front-end version, stored owner-only. Lose the encryption key and the
+   stored tokens are unrecoverable; the owner signs in again from scratch.
+3. Prove a restore once, in an isolated throwaway database, before trusting
    the stack: restore the dump, count cars, positions, charging processes,
    and check foreign keys. A backup that has never been restored is a rumor.
-3. Keep a week of dailies plus a monthly.
+4. Keep a week of dailies plus a monthly.
 
 ## Step 4: geofences and prices
 
@@ -72,15 +90,30 @@ What you end up with:
 2. Attach the owner's real electricity price to each geofence: their home
    rate per kWh (their off-peak EV rate if they have one), free where family
    lets them plug in free, and a representative Supercharger price per kWh.
+   A price is an owner-selected effective rate: record its currency, the
+   date it took effect, and what it is based on. A representative price is
+   an estimate; the app labels it as one. Free and unknown are different
+   states and display differently.
 3. One price per place. If two screens ever show two prices for the same
    place, that is a bug to fix, not a nuance to explain.
+4. Geocoding honesty: TeslaMate can resolve drive and charge addresses
+   through external geocoding services, and its web UI can search addresses
+   in the browser. An owner who wants the strict version of data custody
+   should review those settings and limit or disable lookups they do not
+   want leaving the house: https://docs.teslamate.org/docs/faq/
 
-## Step 5: the gadget-tesla pattern
+## Step 5: the gadget-tesla pattern (optional, for assistant users)
 
-The reading pattern that makes this useful to a Muse:
+The reading pattern that makes this useful to a Muse. Skip this step if
+the owner has no assistant; the app does not depend on it.
 
-- Answer from local data first. Current state from TeslaMate (API, MQTT, or
-  its database). Drives and charges from the database.
+- Answer from local data first. Live state comes over TeslaMate's MQTT
+  integration, its supported integration surface:
+  https://docs.teslamate.org/docs/integrations/mqtt/
+  Drives and charges come from the database through a read-only,
+  version-pinned adapter: TeslaMate's internal schema is not a stable
+  public contract, so pin the TeslaMate version you tested against, and
+  make the adapter fail visibly, never silently, when the schema changes.
 - Never wake the car to satisfy curiosity.
 - Cross-check any headline number against a second local source and state
   the observation time. The layers update on different cadences and will
@@ -97,8 +130,10 @@ in a registry: where they live, never what they are.
 
 ## Step 6: build the front end from the demo
 
-Use the Plug Buddy demo Space as the template. Copy its shape, then wire it to
-the owner's TeslaMate snapshot.
+Use the Plug Buddy demo as the template: `demo/plug-buddy-demo.html` in this
+repo, one self-contained file running on synthetic data. Open it in a
+browser to see the exact shape. Copy its shape, then wire it to the owner's
+TeslaMate snapshot.
 
 Structure:
 
@@ -125,8 +160,15 @@ Data contract:
   app can have.
 - Every screen carries an honest as-of timestamp. Stale data says so, in
   words, and never dresses up as live.
-- Refresh on a schedule plus a manual refresh. If refresh fails, show the
-  last good snapshot with its age, never a blank or a fake zero.
+- Refresh on a schedule plus a manual refresh. A sane default: refresh when
+  the app opens, then hourly, reading only local sources. Manual refresh
+  never changes the car's polling settings. The as-of time is the source's
+  observation time, not the time the page rendered. If refresh fails, show
+  the last good snapshot with its age, never a blank or a fake zero. Before
+  the first good snapshot exists, the app says so plainly: no data yet.
+- The target picker is an estimate calculator, nothing more. Changing the
+  target recalculates time and cost on screen. It never changes the car's
+  charge limit or any vehicle setting.
 - No placeholder numbers. A tile with no real data does not ship; it waits
   until the data exists.
 
