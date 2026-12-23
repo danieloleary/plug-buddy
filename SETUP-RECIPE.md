@@ -144,6 +144,99 @@ Design rules (these are the product):
 - Compact header, big tap targets. Screenshot every screen at phone and
   desktop widths and actually look at them before calling it done.
 
+## Build the front end your way
+
+Step 6 builds the front end as one self-contained HTML file, the route
+with the fewest moving parts. If the owner would rather build the screens
+in a hosted AI builder they already use, that works too. The shape is the
+same everywhere: three tabs, three jobs, one snapshot behind every
+screen. Only the workbench changes.
+
+Every route below starts from the same starter prompt, adapted from the
+README:
+
+```text
+Build me a Tesla charging front end called Plug Buddy: three tabs, Car,
+Activity, Money. Car answers: can I go, state of charge, range, charge
+rate in kW and miles per hour, ETA to my target, what this session costs
+right now, and whether I am on the good part of the charge curve for this
+plug. Activity is one timeline of drives and charges. Money is cost
+right now and one price per place: Home, Work, Supercharger. Premium
+black, picture and chart over text, one number per job, compact header.
+I will paste a snapshot of my charging data below. Build only from those
+numbers, invent nothing, and label the page Demo if the data is
+synthetic.
+```
+
+And every route is fed the same thing: one snapshot of the owner's
+TeslaMate data, in this shape:
+
+- Car right now: state of charge, range in miles, charging or not, charge
+  rate in kW and miles per hour if charging, charge limit, current place.
+- This session: start time, kWh so far, and cost so far at that place's
+  price.
+- Places and prices: Home, Work, Supercharger, one price per kWh each.
+  Use the owner's real figures, free included where a place is free.
+- Recent history: the last drives and charges, each with its place, miles
+  or kWh, and when.
+
+Two honest limits apply to all three routes:
+
+- The front end is the easy part. The data source is TeslaMate running at
+  home, and that part never moves into a hosted builder. Tokens stay with
+  the owner, inside TeslaMate, and never get pasted into a builder.
+- Anything pasted into a hosted builder leaves the house. Build the shape
+  on the synthetic demo numbers if custody matters most, and feed real
+  numbers only with the owner's eyes open. Read-only always: no route
+  here adds vehicle commands.
+
+### Claude artifact (claude.ai)
+
+1. Export a snapshot from TeslaMate in the shape above. Start with the
+   synthetic demo figures if the owner wants to see it work before any
+   real numbers move.
+2. Open claude.ai, start a new chat, and paste the starter prompt with
+   the snapshot under it. Ask Claude to build it as an artifact.
+3. Check the artifact against the snapshot figure by figure: state of
+   charge, session cost, one price per place. Fix disagreements in the
+   chat until every screen reads from the same snapshot.
+4. Label it Demo while the data is synthetic. If real figures go in, the
+   as-of time on screen is the snapshot's time, stated in words.
+5. Refresh by hand. An artifact is a static page: it cannot reach back
+   into the house for new data. Updating it means exporting a fresh
+   snapshot and pasting it in again. An owner who wants the page live
+   should use the Step 6 file wired to their own stack instead.
+
+### ChatGPT site or app
+
+1. Export the same snapshot, in the same shape.
+2. Open ChatGPT, paste the starter prompt with the snapshot under it, and
+   ask it to build the front end as a site or app: one page, three tabs,
+   the design rules from Step 6.
+3. Work through it in the chat until every figure matches the snapshot,
+   then download the finished file.
+4. Keep the file where the owner controls it: on the home machine,
+   reached over the private network. A public link with real numbers in
+   it gives the custody away.
+5. The static caveat, in plain words: the numbers in that file are the
+   numbers from the day it was built. Refreshing means a new export and a
+   rebuild, or editing the snapshot inside the file by hand.
+
+### Lovable
+
+1. Create a new Lovable project and paste the starter prompt. Attach the
+   screenshots from this repo so it builds to the same shape.
+2. Hold it to the design rules: premium black, picture and chart over
+   text, one number per job, three tabs only, compact header.
+3. Connect it to the owner's own data export: export the TeslaMate
+   snapshot in the shape above from the home stack and feed that export
+   to the project as its data source. Refresh the export on a schedule.
+   The app reads the export, never the car.
+4. If the numbers in it are synthetic, label it Demo on screen. A Lovable
+   project is hosted, so real trip history placed in it has left the
+   house. Most owners will keep the Lovable version as the demo and run
+   the real one at home.
+
 ## Step 7: verify before you hand it over
 
 - Refresh proof: trigger a refresh and watch the snapshot timestamp advance.
