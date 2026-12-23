@@ -32,16 +32,27 @@ Short answer: less than it sounds like.
 - The page itself needs no home server. The front end can live entirely
   on a hosted builder: a ChatGPT site, a Claude artifact, a Lovable
   project, or a Muse Space.
-- The data still has to come from somewhere that is always on. TeslaMate
-  needs one always-on place to run Docker: a Raspberry Pi, a NAS, an old
-  laptop, a Mac or PC that stays awake, or a small cloud server. That
-  always-on box is the only real requirement.
+- The data still has to come from somewhere that is always on, so find a
+  box to run it on. That is not a workaround, it is exactly what you are
+  supposed to do: your logger on your hardware is the whole point. Any
+  always-on box counts: a Raspberry Pi, a NAS, an old laptop, a mini PC,
+  a Mac or PC that stays awake, or a small cloud server. TeslaMate needs
+  that one box to run Docker, and it is the only real requirement. The
+  upstream project you are installing is TeslaMate itself:
+  https://github.com/teslamate-org/teslamate
+- You do not have to run the install yourself. This recipe is written so
+  an agent can run it end to end: tell your agent to set it up, one
+  command, and the agent does the install, the backups, and the checks.
+  You only step in where the recipe says the owner acts, like pasting
+  tokens.
 - Home Assistant is not required. Homebridge is not required. Both are
   optional extras, and HOMEBRIDGE.md describes an optional add-on only.
-- The fiddliest step is signing in to Tesla so TeslaMate can read the
-  car: you paste your Tesla tokens into TeslaMate, following Step 2.
-  There is no Tesla developer API key to apply for on the standard path,
-  and no paid third-party logger to buy.
+- The one pain point is signing in to Tesla so TeslaMate can read the
+  car. The route that works: use a Tesla token app on your phone or iPad,
+  sign in there, and copy the auth token and the refresh token it gives
+  you. It takes about a minute. You paste those tokens into TeslaMate,
+  following Step 2. There is no Tesla developer API key to apply for on
+  the standard path, and no paid third-party logger to buy.
 - Read-only throughout, and your tokens stay with you.
 
 ## Step 0: what you need
@@ -75,8 +86,11 @@ Short answer: less than it sounds like.
 How tokens are generated is covered by TeslaMate's own guide:
 https://docs.teslamate.org/docs/installation/tokens/
 
-1. The OWNER signs in to TeslaMate themselves and pastes their Tesla access
-   and refresh tokens directly into TeslaMate on their own machine.
+1. The OWNER gets their tokens the easy way: open a Tesla token app on
+   their phone or iPad, sign in to Tesla there, and copy the auth token
+   and the refresh token it shows. About a minute, start to finish. Then
+   the owner pastes those tokens directly into TeslaMate on their own
+   machine.
 2. Tokens never go in chat. Never in a repo. Never in memory files, logs, or
    screenshots. If a token appears anywhere it should not be, treat it as
    burned and have the owner rotate it.
