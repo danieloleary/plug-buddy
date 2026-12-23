@@ -1,4 +1,26 @@
-.DS_Store
-*.muse-github-snapshot-sync.json
+# Plug Buddy: keep private material out of the repo.
+# Real configuration, secrets, data, and backups never get committed.
+
+# Secrets and real config
 .env
+*.env
+config.json
+config.local.*
+*token*
+*secret*
+
+# TeslaMate data and backups
+*.dump
+*.sql
+backups/
+data/
+
+# Logs and caches
+*.log
+.local-private/
 node_modules/
+dist/
+
+# Private drafts and working files
+SHARE-POST-DRAFT.md
+*-private.md
