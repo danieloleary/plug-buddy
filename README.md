@@ -5,12 +5,34 @@
 Your Tesla charging, tracked at home, in your own vault.
 
 Plug Buddy is a charging app for one Tesla and one household. It is a front
-end over a self-hosted [TeslaMate](https://docs.teslamate.org/), so every
-drive and every charge is logged on a machine in your own house, under your
-own Tesla tokens. No third party holds your trip history.
+end over a self-hosted [TeslaMate](https://docs.teslamate.org/), so drives
+and charges are logged on a machine in your own house, under your own Tesla
+tokens. The Plug Buddy data store lives on your server, not in a third
+party's cloud. (One honesty note: TeslaMate can use external geocoding to
+resolve addresses. The recipe covers how to limit that; see SETUP-RECIPE
+Step 4.)
 
 An [O'Leary Good](https://olearygood.com/) reference project: built for one
 family first, then made good enough to hand to anyone.
+
+## Who this is for, and what you need
+
+For a Tesla owner who is comfortable running a small server at home, or who
+has a Muse (an AI setup assistant) to run it for them. You need:
+
+- An always-on machine at home with Docker (a Mac mini, a Raspberry Pi, a
+  small server).
+- Your own TeslaMate login, created by you in your own TeslaMate. Your
+  assistant never sees your tokens.
+- A private way to view the app (Tailscale or equivalent). Nothing here is
+  exposed to the public internet.
+
+What you get today: the recipe, the guardrails, and the demo front end as a
+template file. That demo file is the runnable template: open it in any
+browser and it runs as-is. Wiring it to your TeslaMate is a build step your
+Muse does with you, following SETUP-RECIPE.md. Logging starts when your
+setup does; TeslaMate cannot reconstruct drives from before it was running,
+and gaps in logging stay gaps, labeled as such.
 
 ## What it answers
 
@@ -21,8 +43,8 @@ Three tabs, three jobs:
   whether you are on the good part of the charge curve for the plug you are
   on. Session graph, charge curve, and an 80 / 90 / 100 target picker.
 - **Activity.** One timeline of drives and charges. Nothing else.
-- **Money.** What charging costs right now, and one price per place: Home,
-  Work, Supercharger.
+- **Money.** What charging costs right now, cost per mile, and one price per
+  place: Home, Work, Supercharger.
 
 ## Screenshots
 
@@ -30,24 +52,27 @@ The demo runs on synthetic data. Yours runs on yours.
 
 ![Plug Buddy demo, Car tab on a phone](screenshots/demo-car-phone.png)
 
-![Plug Buddy demo, Car tab on desktop](screenshots/demo-car-desktop.png)
-
-![Plug Buddy demo, Activity tab on a phone](screenshots/demo-activity-phone.png)
-
-![Plug Buddy demo, Money tab on a phone](screenshots/demo-money-phone.png)
-
 ## Quick start
 
 1. Self-host TeslaMate with Docker on an always-on machine at home.
 2. Sign in with your own Tesla tokens, pasted by you, never shared in chat.
 3. Back it up nightly, and prove one restore.
 4. Label your geofences and price each one with your real rate per kWh.
-5. Build the front end from the demo Space as the template.
+5. Build the front end from the demo in `demo/` as the template: one
+   self-contained HTML file, synthetic data, open it in any browser.
 
 The full end-to-end recipe is in [SETUP-RECIPE.md](SETUP-RECIPE.md).
 If you are a Muse setting this up for your owner, read
 [AGENTS.md](AGENTS.md) first: it carries the guardrails (read-only, tokens
 never in chat, no vehicle commands, verify every number at the source).
+
+More of the demo:
+
+![Plug Buddy demo, Car tab on desktop](screenshots/demo-car-desktop.png)
+
+![Plug Buddy demo, Activity tab on a phone](screenshots/demo-activity-phone.png)
+
+![Plug Buddy demo, Money tab on a phone](screenshots/demo-money-phone.png)
 
 ## Run it with your agent
 
@@ -89,6 +114,10 @@ is written to be followed by a person, not just an agent.
 "Build the front end your way," covers the Claude artifact, ChatGPT, and
 Lovable routes step by step.
 
+**No home server?** [SETUP-RECIPE.md](SETUP-RECIPE.md), "What you actually
+need," has the short version: the page can live on a hosted builder, and
+TeslaMate just needs one always-on box. No Home Assistant, no Homebridge.
+
 ### Starter prompt
 
 Paste this into any of the agents above:
@@ -114,13 +143,17 @@ their data: their server, their tokens, their house.
 
 ## What is in this package
 
-- `README.md` — this file.
-- `SETUP-RECIPE.md` — the full build recipe, step by step.
-- `AGENTS.md` — setup steps and guardrails for the receiving Muse.
-- `AUDIT.md` — the data-exposure audit run before this repo went public.
-- `HOMEBRIDGE.md` — the Homebridge companion: feasibility, design, estimate.
-- `icon.png` — the Plug Buddy mark.
-- `screenshots/` — the demo at phone and desktop widths.
+- `README.md`: this file.
+- `SETUP-RECIPE.md`: the full build recipe, step by step.
+- `AGENTS.md`: setup steps and guardrails for the receiving Muse.
+- `demo/plug-buddy-demo.html`: the demo front end, one self-contained
+  file, synthetic data only.
+- `FIXTURE.md`: the synthetic demo fixture: every demo figure and where
+  it comes from.
+- `AUDIT.md`: the data-exposure audit run before this repo went public.
+- `HOMEBRIDGE.md`: the Homebridge companion: feasibility, design, estimate.
+- `icon.png`: the Plug Buddy mark.
+- `screenshots/`: the demo at phone and desktop widths.
 
 ## Principles
 
