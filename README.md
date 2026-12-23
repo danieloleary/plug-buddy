@@ -169,6 +169,9 @@ front end from the demo as the template: three tabs, Car, Activity, Money.
 
 ## Principles
 
+- Your choice. Run it with any agent you like, on Lovable, Muse,
+  ChatGPT, or your own setup, locally or in the cloud. The choice is the
+  point.
 - Read-only. Plug Buddy reads the car. It never controls it.
 - One snapshot, one truth. Every figure on every screen traces to a single
   derivation, with an honest as-of time.
