@@ -15,6 +15,10 @@ Step 4.)
 An [O'Leary Good](https://olearygood.com/) reference project: built for one
 family first, then made good enough to hand to anyone.
 
+**Live demo:** [Plug Buddy demo](https://danieloleary.github.io/plug-buddy/demo/plug-buddy-demo.html),
+the demo front end running in your browser on synthetic data. No sign-in,
+nothing real.
+
 ## Who this is for, and what you need
 
 For a Tesla owner who is comfortable running a small server at home, or who
