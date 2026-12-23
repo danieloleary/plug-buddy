@@ -25,6 +25,25 @@ What you end up with:
   2. Activity: one timeline of drives and charges. Nothing else.
   3. Money: what charging costs right now, and one price per place.
 
+## What you actually need
+
+Short answer: less than it sounds like.
+
+- The page itself needs no home server. The front end can live entirely
+  on a hosted builder: a ChatGPT site, a Claude artifact, a Lovable
+  project, or a Muse Space.
+- The data still has to come from somewhere that is always on. TeslaMate
+  needs one always-on place to run Docker: a Raspberry Pi, a NAS, an old
+  laptop, a Mac or PC that stays awake, or a small cloud server. That
+  always-on box is the only real requirement.
+- Home Assistant is not required. Homebridge is not required. Both are
+  optional extras, and HOMEBRIDGE.md describes an optional add-on only.
+- The fiddliest step is signing in to Tesla so TeslaMate can read the
+  car: you paste your Tesla tokens into TeslaMate, following Step 2.
+  There is no Tesla developer API key to apply for on the standard path,
+  and no paid third-party logger to buy.
+- Read-only throughout, and your tokens stay with you.
+
 ## Step 0: what you need
 
 - A Tesla the owner controls, and the owner's Tesla account.
