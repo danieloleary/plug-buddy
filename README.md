@@ -1,6 +1,6 @@
 # Plug Buddy
 
-![Plug Buddy icon](icon.png)
+<img src="icon.png" alt="Plug Buddy icon: a gold plug and lightning bolt on black" width="120">
 
 Your Tesla charging, tracked at home, in your own vault.
 
@@ -49,6 +49,59 @@ If you are a Muse setting this up for your owner, read
 [AGENTS.md](AGENTS.md) first: it carries the guardrails (read-only, tokens
 never in chat, no vehicle commands, verify every number at the source).
 
+## Run it with your agent
+
+The fastest way to run Plug Buddy is to hand this repo to your own AI agent
+and let it follow the recipe. Every path below ends at the same place:
+[AGENTS.md](AGENTS.md) for the guardrails, [SETUP-RECIPE.md](SETUP-RECIPE.md)
+for the steps, in that order.
+
+**Muse.** Give your Muse the repo link and the starter prompt below.
+Muse reads AGENTS.md, inventories your setup, walks the recipe in order,
+and gates on readback before calling anything done. You paste your own
+Tesla tokens into TeslaMate when it asks. Nothing else needs you.
+
+**Codex.** Point Codex at the repo and give it the whole job in one prompt,
+not step by step: read AGENTS.md and SETUP-RECIPE.md, set up the stack, and
+write a report file as it goes. Then have it verify its own report against
+the running stack (car present, positions logging, one restore proven)
+before you trust it.
+
+**Claude (claude.ai or Claude Code).** Claude can read this repo and do the
+same flow: AGENTS.md first, recipe second, guardrails always. In Claude
+Code, clone the repo and paste the starter prompt. In claude.ai, paste the
+repo link and the starter prompt, and have Claude walk you through the
+parts it cannot run itself.
+
+**Lovable.** Lovable is the fast path for the front end only. Give it the
+screenshots in this repo and the design rules from AGENTS.md (premium black,
+picture and chart over text, one number per job, three tabs: Car, Activity,
+Money) and let it rebuild the screens. The data layer still comes from your
+own TeslaMate, set up with the recipe.
+
+**No agent, by hand.** You can do this yourself in an afternoon: install
+TeslaMate with Docker on an always-on machine at home, sign in with your
+own tokens, prove one backup restore, label your geofences with your real
+price per kWh, then build the three screens from the demo. SETUP-RECIPE.md
+is written to be followed by a person, not just an agent.
+
+### Starter prompt
+
+Paste this into any of the agents above:
+
+```text
+Set up Plug Buddy for me from this repo:
+https://github.com/danieloleary/plug-buddy
+
+Read AGENTS.md first and follow its guardrails exactly: read-only, my
+tokens never go in chat (I paste them into TeslaMate myself), no vehicle
+commands, verify every number at the source before reporting it. Then
+follow SETUP-RECIPE.md in order. Inventory what I already have before
+changing anything, prove one backup restore, and gate on readback (my car
+appears and positions are logging) before you call it done. Build the
+front end from the demo as the template: three tabs, Car, Activity, Money.
+```
+
 ## Why not just use TezLab or Tessie?
 
 You can, and many people should. They are good apps and worth their price.
@@ -72,3 +125,12 @@ their data: their server, their tokens, their house.
   derivation, with an honest as-of time.
 - No placeholder numbers. A tile with no real data does not ship.
 - Picture and chart over text. One number per job. No archive slop.
+
+## Built by O'Leary Good
+
+Plug Buddy is an [O'Leary Good](https://olearygood.com/) reference project:
+software built for our own house first, then made good for others.
+
+If you want the same treatment for your own gear, a custom IoT app, a
+custom app, or an agent that runs part of your house or your work, get in
+touch at [olearygood.com](https://olearygood.com/).
