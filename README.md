@@ -85,6 +85,15 @@ and let it follow the recipe. Every path below ends at the same place:
 [AGENTS.md](AGENTS.md) for the guardrails, [SETUP-RECIPE.md](SETUP-RECIPE.md)
 for the steps, in that order.
 
+Plug Buddy is not Muse-only: any AI assistant can run it, Muse,
+ChatGPT, Codex, Lovable, or another agent, you just tell your agent to
+follow this recipe. The data layer is standard parts: TeslaMate's
+database, its MQTT feed, and a plain JSON snapshot export, and agents
+that speak MCP can reach those same sources through MCP tools, so the
+front end and the agent are both swappable. Plug Buddy does not ship its
+own MCP server; the sources are standard, which is what makes them easy
+to connect.
+
 **Muse.** Give your Muse the repo link and the starter prompt below.
 Muse reads AGENTS.md, inventories your setup, walks the recipe in order,
 and gates on readback before calling anything done. You paste your own
