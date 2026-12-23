@@ -22,7 +22,7 @@ Three tabs, three jobs:
   on. Session graph, charge curve, and an 80 / 90 / 100 target picker.
 - **Activity.** One timeline of drives and charges. Nothing else.
 - **Money.** What charging costs right now, and one price per place: Home,
-  Family, Supercharger.
+  Work, Supercharger.
 
 ## Screenshots
 
@@ -84,6 +84,10 @@ TeslaMate with Docker on an always-on machine at home, sign in with your
 own tokens, prove one backup restore, label your geofences with your real
 price per kWh, then build the three screens from the demo. SETUP-RECIPE.md
 is written to be followed by a person, not just an agent.
+
+**Prefer a hosted builder for the front end?** [SETUP-RECIPE.md](SETUP-RECIPE.md),
+"Build the front end your way," covers the Claude artifact, ChatGPT, and
+Lovable routes step by step.
 
 ### Starter prompt
 
